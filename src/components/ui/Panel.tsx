@@ -7,7 +7,9 @@ export function Panel({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("ror-panel rounded-card p-5 sm:p-6", className)}
+      // `min-w-0` stops a panel's contents from widening its grid/flex track,
+      // which would push the whole page past the viewport on small screens.
+      className={cn("ror-panel min-w-0 rounded-card p-5 sm:p-6", className)}
       {...rest}
     >
       {children}

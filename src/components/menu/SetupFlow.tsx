@@ -84,7 +84,10 @@ export function SetupFlow() {
         backLabel="Back"
       />
 
-      <div className="ror-safe mx-auto mt-5 grid max-w-5xl gap-4">
+      {/* `relative z-0` isolates the scrolling content into its own stacking
+          context so nothing inside it — including Framer Motion's transient
+          layout transforms — can ever paint over the action bar below. */}
+      <div className="ror-safe relative z-0 mx-auto mt-5 grid max-w-5xl gap-4">
         {error ? (
           <ErrorNotice
             message={error.message}
@@ -347,7 +350,7 @@ export function SetupFlow() {
         </Panel>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-trim/20 bg-base/90 backdrop-blur-xl">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-trim/20 bg-base/90 backdrop-blur-xl">
         <div className="ror-safe mx-auto flex max-w-5xl items-center gap-3 py-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs text-ink-faint">

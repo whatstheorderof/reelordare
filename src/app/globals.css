@@ -162,10 +162,18 @@ body::after {
       0 0 34px rgb(var(--ror-accent) / 0.45);
   }
 
+  /* Horizontal scroller. `min-width: 0` and `max-width: 100%` are load-bearing:
+     without them the flex children's intrinsic size propagates up and widens
+     the whole page instead of scrolling, which makes mobile browsers zoom out. */
   .ror-scroll-x {
     overflow-x: auto;
+    overflow-y: hidden;
+    min-width: 0;
+    max-width: 100%;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
   }
   .ror-scroll-x::-webkit-scrollbar {
     display: none;

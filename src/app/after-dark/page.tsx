@@ -58,7 +58,7 @@ export default function AfterDarkPage() {
         backLabel="Exit"
       />
 
-      <div className="ror-safe mx-auto mt-5 grid max-w-4xl gap-4">
+      <div className="ror-safe relative z-0 mx-auto mt-5 grid max-w-4xl gap-4">
         <div className="rounded-card border border-accent/40 bg-accent/10 p-4">
           <p className="ror-display text-sm tracking-[0.16em] text-accent-soft">
             Everyone stays in control
@@ -149,7 +149,7 @@ export default function AfterDarkPage() {
         </Panel>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-accent/30 bg-base/90 backdrop-blur-xl">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-accent/30 bg-base/90 backdrop-blur-xl">
         <div className="ror-safe mx-auto flex max-w-4xl items-center gap-3 py-3">
           <p className="min-w-0 flex-1 truncate text-xs text-ink-faint">
             Skipping is always allowed.

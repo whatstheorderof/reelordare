@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { useGameStore } from "@/store/game-store";
@@ -11,19 +12,25 @@ import { cn } from "@/lib/cn";
 const BULB_COUNT = 18;
 
 export function SplashScreen() {
+  const router = useRouter();
   const reduced = useReducedMotion();
   const hasSavedSession = useGameStore((s) => s.hasSavedSession);
   const restoreSession = useGameStore((s) => s.restoreSession);
   const discardSavedSession = useGameStore((s) => s.discardSavedSession);
   const mode = useGameStore((s) => s.mode);
-  const [restoring, setRestoring] = useState(false);
+  const [restoreFailed, setRestoreFailed] = useState(false);
 
-  useEffect(() => {
-    if (!restoring) return;
-    const ok = restoreSession();
-    if (ok) window.location.assign(`/game/${useGameStore.getState().mode}`);
-    else setRestoring(false);
-  }, [restoring, restoreSession]);
+  /**
+   * Client-side navigation is essential here: a full page load would discard
+   * the state we have just restored into the store.
+   */
+  const resume = () => {
+    if (restoreSession()) {
+      router.push(`/game/${useGameStore.getState().mode}`);
+    } else {
+      setRestoreFailed(true);
+    }
+  };
 
   return (
     <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 py-12 text-center">
@@ -65,20 +72,29 @@ export function SplashScreen() {
           {hasSavedSession ? (
             <div className="rounded-2xl border border-neon/30 bg-neon/5 p-3 text-left">
               <p className="text-xs text-ink-dim">
-                You have a game in progress ({mode}).
+                {restoreFailed
+                  ? "That saved game could not be read, so it has been cleared. Start a new one below."
+                  : `You have a game in progress (${mode}).`}
               </p>
-              <div className="mt-2 flex gap-2">
-                <Button
-                  size="sm"
-                  variant="gold"
-                  onClick={() => setRestoring(true)}
-                >
-                  Resume
-                </Button>
-                <Button size="sm" variant="ghost" onClick={discardSavedSession}>
-                  Discard
-                </Button>
-              </div>
+              {!restoreFailed ? (
+                <div className="mt-2 flex gap-2">
+                  <Button
+                    size="sm"
+                    variant="gold"
+                    data-testid="resume-session"
+                    onClick={resume}
+                  >
+                    Resume
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={discardSavedSession}
+                  >
+                    Discard
+                  </Button>
+                </div>
+              ) : null}
             </div>
           ) : null}
 

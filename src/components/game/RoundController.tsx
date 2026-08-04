@@ -67,6 +67,13 @@ export function RoundController({
   const activeCount = players.filter(
     (p) => p.isActive && !eliminated.includes(p.id),
   ).length;
+
+  // While idle, show the round that is about to be played; during a spin or a
+  // result, show the round on screen.
+  const displayRound =
+    status === "ready"
+      ? Math.min(currentRound + 1, totalRounds ?? currentRound + 1)
+      : Math.max(1, currentRound);
   const notEnoughPlayers = activeCount < MIN_PLAYERS;
 
   const spinning = status === "spinning";
@@ -174,7 +181,7 @@ export function RoundController({
               {MODE_LABELS[mode]}
             </p>
             <p className="truncate text-[0.68rem] text-ink-faint">
-              Round {Math.max(1, currentRound)}
+              Round {displayRound}
               {totalRounds ? ` of ${totalRounds}` : ""} ·{" "}
               {format === "endless" ? "Endless" : format} · {activeCount} playing
             </p>
