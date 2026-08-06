@@ -64,7 +64,7 @@ export function SplashScreen() {
           <Link
             href="/play"
             data-testid="play-cta"
-            className="ror-tap ror-display flex w-full items-center justify-center rounded-pill border border-accent-soft/40 bg-accent px-7 py-4 text-base uppercase tracking-[0.18em] text-white shadow-glow-accent transition-transform active:scale-[0.97]"
+            className="ror-tap ror-display flex w-full items-center justify-center rounded-pill border border-accent-soft/40 bg-accent px-7 py-4 text-base uppercase tracking-[0.18em] text-on-accent shadow-glow-accent transition-transform active:scale-[0.97]"
           >
             Play
           </Link>

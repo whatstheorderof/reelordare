@@ -43,16 +43,16 @@ export function SpinButton({
         "active:translate-y-1 active:brightness-90",
         ready
           ? "border-trim/70 cursor-pointer"
-          : "border-white/15 cursor-not-allowed",
+          : "border-veil/15 cursor-not-allowed",
         ready && !reduced && "animate-pulse-ready",
       )}
       style={{
         background: ready
-          ? "radial-gradient(ellipse at 50% 26%, #ff8593 0%, rgb(var(--ror-accent)) 46%, #740a19 100%)"
-          : "radial-gradient(ellipse at 50% 26%, #4a3c40 0%, #33272c 60%, #1d1519 100%)",
+          ? "radial-gradient(ellipse at 50% 26%, rgb(var(--ror-accent-soft)) 0%, rgb(var(--ror-accent)) 46%, rgb(var(--ror-accent) / 0.55) 100%)"
+          : "radial-gradient(ellipse at 50% 26%, rgb(var(--ror-chrome-dark) / 0.55) 0%, rgb(var(--ror-chrome-dark) / 0.35) 60%, rgb(var(--ror-chrome-dark) / 0.25) 100%)",
         boxShadow: ready
-          ? "0 14px 0 -2px #5c0812, 0 22px 40px -12px rgb(var(--ror-accent) / 0.7), inset 0 3px 0 rgb(255 255 255 / 0.35)"
-          : "0 10px 0 -2px #140f11, inset 0 2px 0 rgb(255 255 255 / 0.08)",
+          ? "0 14px 0 -2px rgb(var(--ror-accent) / 0.55), 0 22px 40px -12px rgb(var(--ror-accent) / 0.7), inset 0 3px 0 rgb(255 255 255 / 0.35)"
+          : "0 10px 0 -2px rgb(var(--ror-veil) / 0.12), inset 0 2px 0 rgb(255 255 255 / 0.08)",
       }}
     >
       <span
@@ -66,7 +66,7 @@ export function SpinButton({
 
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-8 top-2 h-4 rounded-pill bg-white/25 blur-[3px]"
+        className="pointer-events-none absolute inset-x-8 top-2 h-4 rounded-pill bg-veil/25 blur-[3px]"
       />
     </button>
   );

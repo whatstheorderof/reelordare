@@ -82,7 +82,7 @@ export function GameComplete({ mode }: { mode: GameMode }) {
       ) : null}
 
       {history.length > 0 ? (
-        <details className="w-full rounded-card border border-white/8 bg-white/[0.02] p-4">
+        <details className="w-full rounded-card border border-veil/8 bg-veil/[0.02] p-4">
           <summary className="ror-display cursor-pointer text-sm text-trim">
             Round history
           </summary>
@@ -128,7 +128,7 @@ export function GameComplete({ mode }: { mode: GameMode }) {
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-3 text-center">
+    <div className="rounded-2xl border border-veil/8 bg-veil/[0.02] p-3 text-center">
       <p className="ror-display text-2xl tabular-nums text-ink">{value}</p>
       <p className="text-[0.6rem] uppercase tracking-[0.18em] text-ink-faint">
         {label}

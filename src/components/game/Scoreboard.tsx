@@ -24,7 +24,7 @@ export function Scoreboard({
   );
 
   return (
-    <div className={cn("rounded-card border border-white/8 bg-white/[0.02] p-4", className)}>
+    <div className={cn("rounded-card border border-veil/8 bg-veil/[0.02] p-4", className)}>
       <h3 className="ror-display text-sm text-trim">Scoreboard</h3>
       <ol className="mt-3 space-y-2">
         {rows.map((row) => {

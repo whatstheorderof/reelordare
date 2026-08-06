@@ -153,7 +153,7 @@ export default function CustomPacksPage() {
           </SectionTitle>
 
           {packs.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-white/10 p-5 text-center text-sm text-ink-faint">
+            <p className="rounded-2xl border border-dashed border-veil/10 p-5 text-center text-sm text-ink-faint">
               You have not made any packs yet.
             </p>
           ) : (
@@ -161,7 +161,7 @@ export default function CustomPacksPage() {
               {packs.map((pack) => (
                 <li
                   key={pack.id}
-                  className="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.03] p-3"
+                  className="flex items-center gap-3 rounded-2xl border border-veil/5 bg-veil/[0.03] p-3"
                 >
                   <span aria-hidden className="text-2xl">
                     {pack.icon}
@@ -306,7 +306,7 @@ export default function CustomPacksPage() {
               {draft.challenges.map((challenge, index) => (
                 <li
                   key={index}
-                  className="rounded-2xl border border-white/8 bg-white/[0.02] p-3"
+                  className="rounded-2xl border border-veil/8 bg-veil/[0.02] p-3"
                 >
                   <textarea
                     value={challenge.text}
@@ -449,7 +449,7 @@ export default function CustomPacksPage() {
                           ],
                         })
                       }
-                      className="ml-auto rounded-pill border border-white/10 px-3 py-1.5 text-ink-faint hover:text-ink"
+                      className="ml-auto rounded-pill border border-veil/10 px-3 py-1.5 text-ink-faint hover:text-ink"
                     >
                       Duplicate
                     </button>
@@ -494,10 +494,10 @@ export default function CustomPacksPage() {
 }
 
 const inputClass =
-  "ror-tap w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-ink outline-none placeholder:text-ink-faint focus:border-trim/60";
+  "ror-tap w-full rounded-xl border border-veil/10 bg-field px-3 py-2 text-sm text-ink outline-none placeholder:text-ink-faint focus:border-trim/60";
 
 const selectClass =
-  "ror-tap rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-xs text-ink outline-none focus:border-trim/60";
+  "ror-tap rounded-xl border border-veil/10 bg-field px-3 py-2 text-xs text-ink outline-none focus:border-trim/60";
 
 function Field({
   label,
@@ -536,7 +536,7 @@ function Flag({
         "rounded-pill border px-3 py-1.5",
         on
           ? "border-neon bg-neon/15 text-neon"
-          : "border-white/10 text-ink-faint hover:border-white/30",
+          : "border-veil/10 text-ink-faint hover:border-veil/30",
       )}
     >
       {label}

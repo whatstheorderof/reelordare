@@ -103,7 +103,7 @@ function Group({
                   ? adult
                     ? "border-accent bg-accent/10"
                     : "border-trim bg-trim/10"
-                  : "border-white/8 bg-white/[0.02] hover:border-white/25",
+                  : "border-veil/8 bg-veil/[0.02] hover:border-veil/25",
               )}
             >
               <span aria-hidden className="text-2xl">
@@ -115,7 +115,7 @@ function Group({
                     {pack.title}
                   </span>
                   {pack.isCustom ? (
-                    <span className="rounded-pill bg-white/10 px-2 py-0.5 text-[0.55rem] uppercase tracking-widest text-ink-faint">
+                    <span className="rounded-pill bg-veil/10 px-2 py-0.5 text-[0.55rem] uppercase tracking-widest text-ink-faint">
                       Custom
                     </span>
                   ) : null}

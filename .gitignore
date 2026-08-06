@@ -16,3 +16,4 @@ next-env.d.ts.bak
 .vercel
 npm-debug.log*
 yarn-error.log*
+.shots/

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
 
@@ -43,7 +44,7 @@ export default function RootLayout({
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
-          className="sr-only-live focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-trim focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-black"
+          className="sr-only-live focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-trim focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-on-trim"
         >
           Skip to main content
         </a>
@@ -53,6 +54,7 @@ export default function RootLayout({
           </main>
         </ThemeProvider>
         <ServiceWorker />
+        <Analytics />
       </body>
     </html>
   );

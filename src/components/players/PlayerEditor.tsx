@@ -83,7 +83,7 @@ export function PlayerEditor({
                 value={player.name}
                 maxLength={18}
                 onChange={(e) => rename(e.target.value)}
-                className="ror-tap mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-base normal-case tracking-normal text-ink outline-none focus:border-trim/60"
+                className="ror-tap mt-1 w-full rounded-xl border border-veil/10 bg-field px-3 py-2 text-base normal-case tracking-normal text-ink outline-none focus:border-trim/60"
               />
             </label>
           </div>
@@ -103,7 +103,7 @@ export function PlayerEditor({
                 "ror-tap rounded-xl border px-3 py-2 text-xs font-semibold",
                 player.avatarType === "initials"
                   ? "border-trim bg-trim/15 text-trim"
-                  : "border-white/10 text-ink-dim",
+                  : "border-veil/10 text-ink-dim",
               )}
             >
               Initials
@@ -115,7 +115,7 @@ export function PlayerEditor({
                 "ror-tap rounded-xl border px-3 py-2 text-xs font-semibold",
                 player.avatarType === "uploaded"
                   ? "border-trim bg-trim/15 text-trim"
-                  : "border-white/10 text-ink-dim",
+                  : "border-veil/10 text-ink-dim",
               )}
             >
               Upload photo
@@ -149,7 +149,7 @@ export function PlayerEditor({
                   "grid aspect-square place-items-center rounded-lg border text-lg",
                   player.avatarType === "emoji" && player.avatarValue === emoji
                     ? "border-trim bg-trim/15"
-                    : "border-white/5 hover:border-white/20",
+                    : "border-veil/5 hover:border-veil/20",
                 )}
               >
                 {emoji}
@@ -251,7 +251,7 @@ export function PlayerEditor({
                       "ror-tap rounded-pill border px-3 py-2 text-xs font-semibold",
                       excluded
                         ? "border-danger bg-danger/15 text-danger"
-                        : "border-white/10 text-ink-dim hover:border-white/30",
+                        : "border-veil/10 text-ink-dim hover:border-veil/30",
                     )}
                   >
                     {excluded ? "🚫 " : ""}

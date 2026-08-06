@@ -28,6 +28,16 @@
   --ror-success: 74 222 128;
   --ror-warn: 251 191 36;
 
+  /* Scheme-aware surfaces and contrast pairs — see data/themes/themes.ts. */
+  --ror-veil: 255 255 255;
+  --ror-field: 12 9 12;
+  --ror-well: 8 6 8;
+  --ror-glow: 0.55;
+  --ror-glow-strong: 0.65;
+  --ror-on-trim: 34 26 30;
+  --ror-on-neon: 12 40 36;
+  --ror-on-accent: 255 255 255;
+
   --ror-font-display: "Bebas Neue Fallback", "Haettenschweiler",
     "Arial Narrow Bold", "Impact", system-ui, sans-serif;
   --ror-font-body: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui,
@@ -95,6 +105,20 @@ body::before {
       transparent 60%
     );
   pointer-events: none;
+}
+
+/* Light themes: the ambient wash and grain both need dialling back, and the
+   page should render with a light form-control scheme. */
+html[data-scheme="light"] {
+  color-scheme: light;
+}
+
+html[data-scheme="light"] body::before {
+  opacity: 0.45;
+}
+
+html[data-scheme="light"] body::after {
+  opacity: 0.025;
 }
 
 /* Subtle film grain so flat panels don't look plasticky. */

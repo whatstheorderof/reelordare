@@ -28,7 +28,7 @@ export default function GroupGamePage() {
               {recent.map((r) => (
                 <span
                   key={r.roundNumber}
-                  className="rounded-pill border border-white/10 px-2.5 py-1 text-[0.6rem] uppercase tracking-[0.14em] text-ink-faint"
+                  className="rounded-pill border border-veil/10 px-2.5 py-1 text-[0.6rem] uppercase tracking-[0.14em] text-ink-faint"
                 >
                   {ROUND_TYPE_LABELS[r.roundType]}
                 </span>

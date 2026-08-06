@@ -37,6 +37,9 @@ No configuration needed. Push the repo, import it in Vercel, and it builds with
 the default Next.js preset. There is no backend, no database and no environment
 variable to set — everything runs client-side and persists to `localStorage`.
 
+`@vercel/analytics` is wired into the root layout. It is inert outside a Vercel
+deployment, so local development and the test suite are unaffected.
+
 ```bash
 git init && git add -A && git commit -m "Reel or Dare v1"
 git remote add origin <your-repo-url>
@@ -161,7 +164,21 @@ using `packBuilder`, then register it in `src/data/challenges/index.ts`. Content
 lives entirely outside the engine.
 
 **Add a theme** — add an entry to `THEMES` in `src/data/themes/themes.ts`. Only
-CSS custom properties; no component changes needed.
+CSS custom properties; no component changes needed. Eleven ship: eight dark
+(Neon Arcade, Classic Vegas, Luxury Casino, Retro 1980s, Beach Bar, Pirate,
+Magic, Disco) and three light (Daylight Arcade, Parlour Ivory, Candy Club).
+
+Two token groups make a single component tree work in both schemes:
+
+| Token | Purpose |
+| ----- | ------- |
+| `--ror-veil` | Tint for hairline borders and subtly raised fills. White in dark themes, black in light ones, so one `border-veil/10` reads correctly either way. |
+| `--ror-field` / `--ror-well` | Input background, and the recessed surface behind the reels and toggle tracks. |
+| `--ror-on-trim` / `--ror-on-neon` / `--ror-on-accent` | Foregrounds guaranteed to contrast against those fills; they flip between schemes. |
+| `--ror-glow` / `--ror-glow-strong` | Bloom alpha. A glow that reads as light on a dark background reads as a smudge on a pale one. |
+
+`src/tests/themes.test.ts` asserts WCAG 2.1 contrast for every token pair in
+every theme, so a new theme cannot ship with unreadable text.
 
 **Add online rooms (v2)** — the game state is a single serialisable object
 (`GameState`) and every round is derived from a seed. A room server needs only

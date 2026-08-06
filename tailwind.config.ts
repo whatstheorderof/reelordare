@@ -30,6 +30,20 @@ const config: Config = {
         danger: "rgb(var(--ror-danger) / <alpha-value>)",
         success: "rgb(var(--ror-success) / <alpha-value>)",
         warn: "rgb(var(--ror-warn) / <alpha-value>)",
+        /**
+         * `veil` is the tint used for hairline borders and subtly raised
+         * surfaces. It is white in dark themes and black in light ones, so the
+         * same `border-veil/10` reads correctly either way.
+         */
+        veil: "rgb(var(--ror-veil) / <alpha-value>)",
+        /** Solid input background. */
+        field: "rgb(var(--ror-field) / <alpha-value>)",
+        /** Recessed surface behind the reels, toggle tracks and inset panels. */
+        well: "rgb(var(--ror-well) / <alpha-value>)",
+        /** Foregrounds guaranteed to contrast against their named surface. */
+        "on-trim": "rgb(var(--ror-on-trim) / <alpha-value>)",
+        "on-neon": "rgb(var(--ror-on-neon) / <alpha-value>)",
+        "on-accent": "rgb(var(--ror-on-accent) / <alpha-value>)",
       },
       fontFamily: {
         display: "var(--ror-font-display)",
@@ -43,8 +57,10 @@ const config: Config = {
       boxShadow: {
         cabinet: "var(--ror-shadow-cabinet)",
         inset: "var(--ror-shadow-inset)",
-        glow: "0 0 24px rgb(var(--ror-neon) / 0.55)",
-        "glow-accent": "0 0 34px rgb(var(--ror-accent) / 0.65)",
+        // Glow alpha is per-scheme: a bloom that reads as light on a dark
+        // background reads as a smudge on a pale one.
+        glow: "0 0 24px rgb(var(--ror-neon) / var(--ror-glow))",
+        "glow-accent": "0 0 34px rgb(var(--ror-accent) / var(--ror-glow-strong))",
         card: "0 18px 50px -18px rgb(0 0 0 / 0.75)",
       },
       screens: {

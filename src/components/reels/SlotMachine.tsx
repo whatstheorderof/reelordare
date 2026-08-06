@@ -145,7 +145,7 @@ export function SlotMachine({
             {/* Reel bank */}
             <div className="min-w-0 flex-1">
               <div
-                className="rounded-2xl border border-black/50 bg-black/45 p-3"
+                className="rounded-2xl border border-veil/25 bg-well p-3"
                 style={{ boxShadow: "var(--ror-shadow-inset)" }}
               >
                 <AnimatePresence mode="popLayout" initial={false}>

@@ -17,12 +17,12 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-accent text-white border-accent-soft/40 hover:brightness-110 shadow-glow-accent",
+    "bg-accent text-on-accent border-accent-soft/40 hover:brightness-110 shadow-glow-accent",
   secondary:
     "bg-surface-raised text-ink border-trim/30 hover:border-trim/60 hover:bg-surface-raised/80",
-  ghost: "bg-transparent text-ink-dim border-transparent hover:text-ink hover:bg-white/5",
-  danger: "bg-danger/90 text-white border-danger hover:brightness-110",
-  gold: "bg-trim text-[rgb(var(--ror-reel-ink))] border-trim/60 hover:brightness-110",
+  ghost: "bg-transparent text-ink-dim border-transparent hover:text-ink hover:bg-veil/5",
+  danger: "bg-danger/90 text-on-accent border-danger hover:brightness-110",
+  gold: "bg-trim text-on-trim border-trim/60 hover:brightness-110",
 };
 
 const SIZES: Record<Size, string> = {

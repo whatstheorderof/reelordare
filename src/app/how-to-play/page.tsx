@@ -133,7 +133,7 @@ function Entry({ term, children }: { term: string; children: React.ReactNode }) 
 
 function Key({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="rounded-md border border-white/20 bg-white/5 px-1.5 py-0.5 font-mono text-[0.7rem] text-ink">
+    <kbd className="rounded-md border border-veil/20 bg-veil/5 px-1.5 py-0.5 font-mono text-[0.7rem] text-ink">
       {children}
     </kbd>
   );

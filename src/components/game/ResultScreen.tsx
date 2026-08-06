@@ -183,7 +183,7 @@ export function ResultScreen({
                   "ror-tap rounded-pill border px-4 py-2 text-xs font-semibold",
                   winner === option.id
                     ? "border-trim bg-trim/15 text-trim"
-                    : "border-white/10 text-ink-dim hover:border-white/30",
+                    : "border-veil/10 text-ink-dim hover:border-veil/30",
                 )}
               >
                 {option.label}
@@ -215,7 +215,7 @@ export function ResultScreen({
       />
 
       {showRules ? (
-        <div className="mt-4 rounded-2xl border border-white/10 bg-black/30 p-4 text-sm text-ink-dim">
+        <div className="mt-4 rounded-2xl border border-veil/10 bg-well p-4 text-sm text-ink-dim">
           <p className="font-semibold text-ink">How this round works</p>
           <ul className="mt-2 space-y-1.5 text-xs leading-relaxed">
             <li>· {ROUND_TYPE_LABELS[result.roundType]} round.</li>

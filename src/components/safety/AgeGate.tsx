@@ -57,7 +57,7 @@ export function AgeGate({ onConfirm }: { onConfirm: () => void }) {
           </Button>
         </div>
 
-        <div className="mt-7 space-y-2 border-t border-white/10 pt-5 text-left text-xs leading-relaxed text-ink-faint">
+        <div className="mt-7 space-y-2 border-t border-veil/10 pt-5 text-left text-xs leading-relaxed text-ink-faint">
           <p>
             Everyone can skip any challenge at any time, without giving a reason
             and without any penalty.

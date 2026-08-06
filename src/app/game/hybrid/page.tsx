@@ -161,7 +161,7 @@ function StepRail({ phase }: { phase: Phase }) {
             className={
               i <= activeIndex
                 ? "rounded-pill border border-trim/60 bg-trim/15 px-3 py-1 text-trim"
-                : "rounded-pill border border-white/10 px-3 py-1 text-ink-faint"
+                : "rounded-pill border border-veil/10 px-3 py-1 text-ink-faint"
             }
           >
             {step.label}

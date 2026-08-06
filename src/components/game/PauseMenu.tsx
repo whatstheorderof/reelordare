@@ -67,7 +67,7 @@ export function PauseMenu({ onResume }: { onResume: () => void }) {
                   "ror-tap rounded-pill border px-4 py-2 text-xs font-semibold",
                   settings.maxIntensity === level
                     ? "border-accent bg-accent/15 text-accent-soft"
-                    : "border-white/10 text-ink-faint hover:border-white/30",
+                    : "border-veil/10 text-ink-faint hover:border-veil/30",
                 )}
               >
                 {INTENSITY_LABELS[level]}
@@ -101,7 +101,7 @@ export function PauseMenu({ onResume }: { onResume: () => void }) {
                       "ror-tap rounded-pill border px-3 py-2 text-xs font-semibold",
                       on
                         ? "border-neon bg-neon/15 text-neon"
-                        : "border-white/10 text-ink-faint hover:border-white/30",
+                        : "border-veil/10 text-ink-faint hover:border-veil/30",
                     )}
                   >
                     {CATEGORY_LABELS[cat]}
@@ -117,7 +117,7 @@ export function PauseMenu({ onResume }: { onResume: () => void }) {
             {players.map((p) => (
               <li
                 key={p.id}
-                className="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.03] p-2 pr-3"
+                className="flex items-center gap-3 rounded-2xl border border-veil/5 bg-veil/[0.03] p-2 pr-3"
               >
                 <PlayerToken player={p} size="sm" />
                 <span className="min-w-0 flex-1 truncate text-sm text-ink">

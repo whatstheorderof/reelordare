@@ -1,6 +1,6 @@
 "use client";
 
-import { THEMES } from "@/data/themes/themes";
+import { DARK_THEMES, LIGHT_THEMES, type Theme } from "@/data/themes/themes";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Panel, SectionTitle } from "@/components/ui/Panel";
 import { Button } from "@/components/ui/Button";
@@ -9,6 +9,61 @@ import { Slider } from "@/components/ui/Slider";
 import { useSettingsStore } from "@/store/settings-store";
 import { useAudio } from "@/hooks/useAudio";
 import { cn } from "@/lib/cn";
+
+function ThemeGroup({
+  label,
+  themes,
+  active,
+  onPick,
+  className,
+}: {
+  label: string;
+  themes: Theme[];
+  active: string;
+  onPick: (id: Theme["id"]) => void;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <h3 className="ror-display mb-2 text-xs tracking-[0.2em] text-ink-faint">
+        {label}
+      </h3>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {themes.map((theme) => (
+          <button
+            key={theme.id}
+            type="button"
+            aria-pressed={active === theme.id}
+            data-testid={`theme-${theme.id}`}
+            onClick={() => onPick(theme.id)}
+            className={cn(
+              "rounded-2xl border p-3 text-left transition-colors",
+              active === theme.id
+                ? "border-trim bg-trim/10"
+                : "border-veil/8 hover:border-veil/25",
+            )}
+          >
+            <span className="flex gap-1">
+              {theme.swatch.map((c) => (
+                <span
+                  key={c}
+                  className="h-5 w-5 rounded-full border border-veil/20"
+                  style={{ backgroundColor: c }}
+                />
+              ))}
+            </span>
+            <span className="mt-2 block text-sm font-semibold text-ink">
+              {theme.name}
+            </span>
+            <span className="mt-0.5 block text-[0.65rem] leading-relaxed text-ink-faint">
+              {theme.blurb}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function SettingsPage() {
   const settings = useSettingsStore((s) => s.settings);
@@ -30,38 +85,19 @@ export default function SettingsPage() {
           <SectionTitle hint="Skins change the cabinet, colours and lighting.">
             Theme
           </SectionTitle>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {THEMES.map((theme) => (
-              <button
-                key={theme.id}
-                type="button"
-                aria-pressed={settings.theme === theme.id}
-                onClick={() => setTheme(theme.id)}
-                className={cn(
-                  "rounded-2xl border p-3 text-left transition-colors",
-                  settings.theme === theme.id
-                    ? "border-trim bg-trim/10"
-                    : "border-white/8 hover:border-white/25",
-                )}
-              >
-                <span className="flex gap-1">
-                  {theme.swatch.map((c) => (
-                    <span
-                      key={c}
-                      className="h-5 w-5 rounded-full border border-black/40"
-                      style={{ backgroundColor: c }}
-                    />
-                  ))}
-                </span>
-                <span className="mt-2 block text-sm font-semibold text-ink">
-                  {theme.name}
-                </span>
-                <span className="mt-0.5 block text-[0.65rem] leading-relaxed text-ink-faint">
-                  {theme.blurb}
-                </span>
-              </button>
-            ))}
-          </div>
+          <ThemeGroup
+            label="Dark"
+            themes={DARK_THEMES}
+            active={settings.theme}
+            onPick={setTheme}
+          />
+          <ThemeGroup
+            label="Light"
+            themes={LIGHT_THEMES}
+            active={settings.theme}
+            onPick={setTheme}
+            className="mt-5"
+          />
         </Panel>
 
         <Panel>
@@ -134,7 +170,7 @@ export default function SettingsPage() {
                     "ror-tap rounded-pill border px-4 py-2 text-xs font-semibold",
                     settings.reducedMotion === option.value
                       ? "border-neon bg-neon/15 text-neon"
-                      : "border-white/10 text-ink-faint hover:border-white/30",
+                      : "border-veil/10 text-ink-faint hover:border-veil/30",
                   )}
                 >
                   {option.label}
@@ -163,7 +199,7 @@ export default function SettingsPage() {
                   "ror-tap rounded-pill border px-4 py-2 text-xs font-semibold",
                   settings.reelCountPreference === option
                     ? "border-trim bg-trim/15 text-trim"
-                    : "border-white/10 text-ink-faint hover:border-white/30",
+                    : "border-veil/10 text-ink-faint hover:border-veil/30",
                 )}
               >
                 {option === "auto" ? "Auto" : `${option} reels`}

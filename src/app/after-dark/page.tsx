@@ -134,7 +134,7 @@ export default function AfterDarkPage() {
                   "rounded-2xl border p-3 text-left transition-colors",
                   mode === m.id
                     ? "border-accent bg-accent/10"
-                    : "border-white/8 bg-white/[0.02] hover:border-white/25",
+                    : "border-veil/8 bg-veil/[0.02] hover:border-veil/25",
                 )}
               >
                 <span className="block text-sm font-semibold text-ink">

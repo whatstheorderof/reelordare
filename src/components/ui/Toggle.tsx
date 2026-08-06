@@ -21,7 +21,7 @@ export function Toggle({
   return (
     <label
       className={cn(
-        "flex cursor-pointer items-start gap-3 rounded-2xl border border-white/5 bg-white/[0.03] p-3 transition-colors",
+        "flex cursor-pointer items-start gap-3 rounded-2xl border border-veil/5 bg-veil/[0.03] p-3 transition-colors",
         !disabled && "hover:border-trim/30",
         disabled && "cursor-not-allowed opacity-45",
       )}
@@ -40,7 +40,7 @@ export function Toggle({
           "relative mt-0.5 h-7 w-12 shrink-0 rounded-pill border transition-colors",
           checked
             ? "border-neon/60 bg-neon/30"
-            : "border-white/15 bg-black/40",
+            : "border-veil/15 bg-well",
         )}
       >
         <span

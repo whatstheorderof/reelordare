@@ -49,7 +49,7 @@ const OPTIONS: {
     label: "Pass",
     hint: "No penalty, no explanation",
     emoji: "🤝",
-    tone: "border-white/20 bg-white/5 text-ink-dim",
+    tone: "border-veil/20 bg-veil/5 text-ink-dim",
   },
 ];
 

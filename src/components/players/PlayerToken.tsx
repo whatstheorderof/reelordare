@@ -81,7 +81,7 @@ export function PlayerToken({
         {highlighted ? (
           <span
             aria-hidden
-            className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-trim text-[0.6rem] text-black"
+            className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-trim text-[0.6rem] text-on-trim"
           >
             ★
           </span>
@@ -90,7 +90,7 @@ export function PlayerToken({
         {inactive ? (
           <span
             aria-hidden
-            className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-ink-faint text-[0.6rem] text-black"
+            className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-ink-faint text-[0.6rem] text-surface"
           >
             ⏸
           </span>

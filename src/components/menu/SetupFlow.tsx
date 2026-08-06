@@ -243,7 +243,7 @@ export function SetupFlow() {
                     "ror-tap flex items-center gap-2 rounded-pill border px-3 py-2 text-xs",
                     settings.bottleCosmetic === b.id
                       ? "border-trim bg-trim/15 text-trim"
-                      : "border-white/10 text-ink-dim hover:border-white/30",
+                      : "border-veil/10 text-ink-dim hover:border-veil/30",
                   )}
                 >
                   <span aria-hidden>{b.emoji}</span>
@@ -292,7 +292,7 @@ export function SetupFlow() {
                     "ror-tap rounded-pill border px-4 py-2 text-xs font-semibold",
                     on
                       ? "border-neon bg-neon/15 text-neon"
-                      : "border-white/10 text-ink-faint hover:border-white/30",
+                      : "border-veil/10 text-ink-faint hover:border-veil/30",
                   )}
                 >
                   {CATEGORY_LABELS[cat]}
@@ -313,7 +313,7 @@ export function SetupFlow() {
                   "ror-tap rounded-pill border px-4 py-2 text-xs font-semibold",
                   settings.maxIntensity === level
                     ? "border-accent bg-accent/15 text-accent-soft"
-                    : "border-white/10 text-ink-faint hover:border-white/30",
+                    : "border-veil/10 text-ink-faint hover:border-veil/30",
                 )}
               >
                 {INTENSITY_LABELS[level]}
@@ -399,7 +399,7 @@ function Choice({
         "rounded-2xl border p-3 text-left transition-colors",
         active
           ? "border-trim bg-trim/10"
-          : "border-white/8 bg-white/[0.02] hover:border-white/25",
+          : "border-veil/8 bg-veil/[0.02] hover:border-veil/25",
       )}
     >
       <span className="block text-sm font-semibold text-ink">{title}</span>

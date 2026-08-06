@@ -22,6 +22,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.style.setProperty(key, value);
     }
     root.dataset.theme = theme.id;
+    // Drives the light-scheme CSS overrides and native form-control colours.
+    root.dataset.scheme = theme.scheme;
+    root.style.colorScheme = theme.scheme;
 
     const meta = document.querySelector('meta[name="theme-color"]');
     const base = theme.tokens["--ror-base"];

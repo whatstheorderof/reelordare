@@ -70,7 +70,7 @@ export function PlayerSetup() {
           aria-label="Player name"
           data-testid="player-name-input"
           disabled={players.length >= MAX_PLAYERS}
-          className="ror-tap min-w-0 flex-1 rounded-pill border border-white/10 bg-black/40 px-4 py-3 text-base text-ink outline-none placeholder:text-ink-faint focus:border-trim/60 disabled:opacity-40"
+          className="ror-tap min-w-0 flex-1 rounded-pill border border-veil/10 bg-field px-4 py-3 text-base text-ink outline-none placeholder:text-ink-faint focus:border-trim/60 disabled:opacity-40"
         />
         <Button
           type="submit"
@@ -92,7 +92,7 @@ export function PlayerSetup() {
       ) : null}
 
       {players.length === 0 ? (
-        <p className="mt-6 rounded-2xl border border-dashed border-white/10 p-6 text-center text-sm text-ink-faint">
+        <p className="mt-6 rounded-2xl border border-dashed border-veil/10 p-6 text-center text-sm text-ink-faint">
           Add at least {MIN_PLAYERS} players to start. Everyone shares one screen.
         </p>
       ) : (
@@ -109,7 +109,7 @@ export function PlayerSetup() {
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.03] p-2 pr-3"
+                className="flex items-center gap-3 rounded-2xl border border-veil/5 bg-veil/[0.03] p-2 pr-3"
               >
                 <PlayerToken player={player} size="sm" />
 
@@ -168,7 +168,7 @@ export function PlayerSetup() {
       )}
 
       {players.length > 0 ? (
-        <div className="mt-5 rounded-2xl border border-white/5 bg-white/[0.02] p-4">
+        <div className="mt-5 rounded-2xl border border-veil/5 bg-veil/[0.02] p-4">
           <h3 className="ror-display text-sm text-trim">Group preview</h3>
           <div className="ror-scroll-x mt-3 flex gap-3">
             {players.map((p) => (
@@ -184,7 +184,7 @@ export function PlayerSetup() {
               onChange={(e) => setGroupName(e.target.value)}
               placeholder="Save this group as…"
               aria-label="Saved group name"
-              className="ror-tap min-w-0 flex-1 rounded-pill border border-white/10 bg-black/40 px-4 py-2 text-sm text-ink outline-none placeholder:text-ink-faint focus:border-trim/60"
+              className="ror-tap min-w-0 flex-1 rounded-pill border border-veil/10 bg-field px-4 py-2 text-sm text-ink outline-none placeholder:text-ink-faint focus:border-trim/60"
             />
             <Button
               size="sm"
@@ -212,7 +212,7 @@ export function PlayerSetup() {
             {savedGroups.map((g) => (
               <span
                 key={g.id}
-                className="flex items-center gap-1 rounded-pill border border-white/10 bg-white/[0.03] py-1 pl-3 pr-1 text-xs"
+                className="flex items-center gap-1 rounded-pill border border-veil/10 bg-veil/[0.03] py-1 pl-3 pr-1 text-xs"
               >
                 <button
                   type="button"
@@ -264,7 +264,7 @@ function IconBtn({
       title={label}
       onClick={onClick}
       disabled={disabled}
-      className="ror-tap grid h-10 w-10 place-items-center rounded-full text-sm text-ink-faint transition-colors hover:bg-white/5 hover:text-ink disabled:opacity-25"
+      className="ror-tap grid h-10 w-10 place-items-center rounded-full text-sm text-ink-faint transition-colors hover:bg-veil/5 hover:text-ink disabled:opacity-25"
     >
       <span aria-hidden>{children}</span>
     </button>

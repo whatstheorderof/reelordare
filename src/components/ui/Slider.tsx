@@ -38,11 +38,11 @@ export function Slider({
         aria-label={label}
         className="h-11 w-full cursor-pointer appearance-none bg-transparent
           [&::-webkit-slider-runnable-track]:h-2 [&::-webkit-slider-runnable-track]:rounded-pill
-          [&::-webkit-slider-runnable-track]:bg-white/10
+          [&::-webkit-slider-runnable-track]:bg-veil/10
           [&::-webkit-slider-thumb]:mt-[-0.4rem] [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6
           [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full
           [&::-webkit-slider-thumb]:bg-trim [&::-webkit-slider-thumb]:shadow-glow
-          [&::-moz-range-track]:h-2 [&::-moz-range-track]:rounded-pill [&::-moz-range-track]:bg-white/10
+          [&::-moz-range-track]:h-2 [&::-moz-range-track]:rounded-pill [&::-moz-range-track]:bg-veil/10
           [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:border-0
           [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-trim
           disabled:opacity-40"

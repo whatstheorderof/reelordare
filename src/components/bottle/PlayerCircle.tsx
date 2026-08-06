@@ -100,7 +100,7 @@ export function PlayerCircle({
                 activeId === player.id ? (
                   <span
                     aria-hidden
-                    className="absolute -top-1 -left-1 grid h-5 w-5 place-items-center rounded-full bg-neon text-[0.6rem] text-black"
+                    className="absolute -top-1 -left-1 grid h-5 w-5 place-items-center rounded-full bg-neon text-[0.6rem] text-on-neon"
                     title="Spinner"
                   >
                     ⟳

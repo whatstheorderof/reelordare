@@ -206,7 +206,7 @@ export function RoundController({
         {totalRounds ? (
           <div
             aria-hidden
-            className="mx-auto mt-2 h-1 max-w-5xl overflow-hidden rounded-pill bg-white/8"
+            className="mx-auto mt-2 h-1 max-w-5xl overflow-hidden rounded-pill bg-veil/8"
           >
             <div
               className="h-full rounded-pill bg-trim transition-[width] duration-500"
